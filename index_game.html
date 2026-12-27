@@ -82,6 +82,16 @@ ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .big{background:var(--card)}
 /* Dark outline keeps every ink colour readable on white, bright yellow included */
 .big.ink{background:#fff;-webkit-text-stroke:6px #2b2350;paint-order:stroke fill;letter-spacing:.05em}
+.calm{width:100%;min-height:48px;padding:8px 14px;border:0!important;box-shadow:none!important;background:none;font:500 1rem var(--disp);justify-content:flex-start;gap:10px;text-align:left}
+.calm:active:not(:disabled){transform:none}
+.calm span{white-space:nowrap}
+.calm small{font:500 .85rem/1.25 var(--body);color:var(--mute)}
+.calm i{margin-left:auto;flex:none;width:46px;height:26px;border-radius:99px;border:2.5px solid var(--line);background:var(--bg);position:relative}
+.calm i::after{content:"";position:absolute;left:3px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--line);transition:transform .15s}
+.calm[aria-checked=true] i{background:var(--mint)}.calm[aria-checked=true] i::after{background:var(--on);transform:translateX(20px)}
+/* Calm mode: wrong answers stay clear (cross) but lose the alarm red */
+[data-calm],[data-calm][data-look]{--bad:#6b6480}[data-calm] .tiles .tile.wrong{background:#ece9f3}
+[data-calm][data-look=party]{--bad:#b9addf}
 .robot{width:100%;justify-content:flex-start;gap:14px;padding:14px 16px;text-align:left}
 .robot small{margin-left:auto;font:500 .75rem/1.2 var(--disp);color:var(--mute);text-align:right}
 .box{width:32px;height:32px;flex:none;border:3px solid var(--line);border-radius:8px;background:var(--card);display:grid;place-items:center;color:var(--on);font:700 20px var(--disp)}
@@ -118,7 +128,7 @@ body .mini.mini:hover,body .mini.mini[aria-expanded=true]{background:var(--card)
 #flat:is([data-face=wow],[data-face=dizzy]) .smile{display:none}#flat:is([data-face=wow],[data-face=dizzy]) .oh{display:inline}
 #flat:is([data-face=giggle],[data-face=love]) .e{display:none}#flat:is([data-face=giggle],[data-face=love]) .arcs{display:inline}
 /* Phones: slightly smaller mascot so Start and Verify stay on the first screen */
-@media (max-width:480px){.stage{height:300px}body.playing .stage{height:150px}
+@media (max-width:480px){.stage{height:255px}body.playing .stage{height:150px}
 html:not([data-look=talk],[data-look=tube]) .bubble,[data-look=tube] body:not(.playing) .bubble{left:auto;right:0;max-width:50%;padding:8px 11px;font-size:.95rem}}
 
 /* Look 1 · Space party: pixel arcade, dark room */
@@ -223,9 +233,9 @@ html:not([data-look=talk],[data-look=tube]) .bubble,[data-look=tube] body:not(.p
   <div class="stage"><canvas id="mascot" aria-hidden="true"></canvas><canvas id="pixel" aria-hidden="true"></canvas>
     <svg id="flat" viewBox="0 0 132 112" aria-hidden="true" data-mood="sleepy"><g class="all">
       <g class="sprout" fill="#7fb98f"><path d="M64.6 22V11h2.8v11z"/><path d="M66 13c-9 1-14-3-15-8 8-2 14 1 15 8zM66 13c9 1 14-3 15-8-8-2-14 1-15 8z"/></g>
-      <ellipse cx="17" cy="66" rx="11" ry="15" transform="rotate(20 17 66)" fill="#ee9fc6"/><ellipse cx="115" cy="66" rx="11" ry="15" transform="rotate(-20 115 66)" fill="#ee9fc6"/>
+      <ellipse cx="17" cy="66" rx="11" ry="15" transform="rotate(20 17 66)" fill="#f8bddb" stroke="#e58fbb" stroke-width="1.6"/><ellipse cx="115" cy="66" rx="11" ry="15" transform="rotate(-20 115 66)" fill="#f8bddb" stroke="#e58fbb" stroke-width="1.6"/>
       <path d="M66 20c31 0 51 17 51 43 0 22-15 33-51 33S15 85 15 63c0-26 20-43 51-43z" fill="#f8bddb"/>
-      <ellipse cx="45" cy="96" rx="16" ry="10.5" fill="#ee9fc6"/><ellipse cx="87" cy="96" rx="16" ry="10.5" fill="#ee9fc6"/>
+      <ellipse cx="45" cy="96" rx="16" ry="10.5" fill="#f8bddb" stroke="#e58fbb" stroke-width="1.6"/><ellipse cx="87" cy="96" rx="16" ry="10.5" fill="#f8bddb" stroke="#e58fbb" stroke-width="1.6"/>
       <g fill="#e0629a" opacity=".5"><ellipse cx="38" cy="69" rx="7" ry="4.4"/><ellipse cx="94" cy="69" rx="7" ry="4.4"/></g>
       <g class="e"><circle cx="50" cy="58" r="6.4" fill="#221a2b"/><circle cx="52" cy="55.6" r="2.1" fill="#fff"/></g><g class="e r"><circle cx="82" cy="58" r="6.4" fill="#221a2b"/><circle cx="84" cy="55.6" r="2.1" fill="#fff"/></g>
       <g fill="none" stroke="#221a2b" stroke-width="2.6" stroke-linecap="round"><path class="arcs" d="M44 60q6-8 12 0M76 60q6-8 12 0"/><path class="smile" d="M61 67q5 6 10 0"/><path class="frown" d="M61 71q5-6 10 0"/><circle class="oh" cx="66" cy="70" r="3.6"/></g>
@@ -333,7 +343,7 @@ grow(v){q(".sprout").style.transform=`scale(${.6+v})`},press(){go([{transform:"s
 face(n){el.dataset.face=n;clearTimeout(end);end=setTimeout(()=>delete el.dataset.face,1900);if(n==="dizzy")go([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],800);if(n==="love")hop()}}})();
 // ---------- Pixel mascot for Space party: the same character as 2D pixel art, drawn cell by cell at a retro 10 frames a second ----------
 const MP=(()=>{const cv=document.getElementById("pixel"),g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const INK="#4a1d4f",BODY="#f9b4d8",LIGHT="#ffd9ec",SHADE="#e58abb",LIMB="#f09ac8",CHEEK="#ee6ea9",LEAF="#4df0a0",CANDY=["#ffd84d","#4df0a0","#6db8ff","#ff6fb8","#b58cff"];
+const INK="#4a1d4f",BODY="#f9b4d8",LIGHT="#ffd9ec",SHADE="#e58abb",CHEEK="#ee6ea9",LEAF="#4df0a0",CANDY=["#ffd84d","#4df0a0","#6db8ff","#ff6fb8","#b58cff"];
 let on=false,W=0,H=0,cell=6,last=0,n=0,mood="sleepy",face="",end=0,hop=9,shake=9,spin=9,squash=0,size=.3,bits=[];
 const dot=(x,y,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),1,1)};
 const oval=(cx,cy,rx,ry,c)=>{g.fillStyle=c;for(let y=Math.ceil(-ry);y<=ry;y++){const w=Math.floor(rx*Math.sqrt(1-y*y/(ry*ry))+.35);g.fillRect(cx-w,cy+y,w*2+1,1)}};
@@ -351,9 +361,9 @@ const bob=calm||hop<8?0:Math.floor(ph*1.2)%2,x=cx+([1,-1,1,-1,0][shake]||0),y=Ma
 const part=(px,py,a,b,c)=>{oval(px,py,a+1,b+1,INK);oval(px,py,a,b,c)};
 // sprout, arms, body with a light side and a shaded base, feet
 const top=Math.round(y-ry);g.fillStyle="#1f9d6a";g.fillRect(x,top-3,1,3);map(x,top-6,size>.45?["###...###","####.####",".###.###.","...#.#..."]:["##...##","###.###",".##.##."],LEAF);
-for(const s of [-1,1])part(Math.round(x+s*rx),y+(up?-5:3),3*sx+.5,4,LIMB);
+for(const s of [-1,1])part(Math.round(x+s*rx),y+(up?-5:3),3*sx+.5,4,BODY);
 part(x,y,rx,ry,SHADE);oval(x,y-1,rx-.6,ry-1.6,BODY);if(sx>.6)map(Math.round(x-7*sx),y-9,["..#####.",".####...","##......"],LIGHT);
-for(const s of [-1,1])part(Math.round(x+s*8*sx),y+12-sq,5*sx,2.4,LIMB);
+for(const s of [-1,1])part(Math.round(x+s*8*sx),y+12-sq,5*sx,2.4,BODY);
 if(turn>0){let f=LOOK[face]||(mood==="sleepy"?["shut","shut","smile"]:mood==="sad"?["open","open","frown"]:mood==="party"?["open","open","grin"]:["open","open","smile"]);
 if(!face&&mood!=="sleepy"&&n%38===0)f=["shut","shut",f[2]];
 [f[0],f[1]].forEach((e,i)=>{const s=i?1:-1;map(Math.round(x+s*7*sx),y-(e==="shut"?0:e==="big"?3:2),EYE[e],INK);const k=face==="love"?2:1;g.fillStyle=CHEEK;g.fillRect(Math.round(x+s*12*sx)-k,y+3,k*2+1,2)});
@@ -384,6 +394,7 @@ gem:["#00bbf9",'<polygon points="12,2 21,12 12,22 3,12"/>']};
 const icon=k=>`<svg viewBox="0 0 24 24" fill="${ICONS[k][0]}" stroke="#2b2350" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">${ICONS[k][1]}</svg>`;
 const COLORS=[["RED","#e63946"],["BLUE","#3a86ff"],["GREEN","#1f9d55"],["YELLOW","#ffc61a"],["PURPLE","#9b5de5"],["ORANGE","#f77f00"]];
 const YES=["Yes!","Big brain!","No cap!","So smart!","Ate that!"],OOPS=["Oops!","Brain lag…","My bad!","Next one!"];
+const SOFT=["That's okay","No rush","Take your time","All good"];
 const LEVELS=3,FOCUS_Q=6,MATH_Q=3;
 const $=s=>document.getElementById(s),app=$("app");
 let lvl=1,S={},timer;
@@ -417,12 +428,17 @@ function pips(res,n){return `<div class="pips">${Array.from({length:n},(_,i)=>`<
 function countdown(sec,done){const t0=Date.now();clearInterval(timer);timer=setInterval(()=>{const left=sec-(Date.now()-t0)/1000,bar=app.querySelector(".bar i"),t=$("secs");
 if(bar)bar.style.width=Math.max(0,left/sec*100)+"%";if(t)t.textContent=Math.ceil(Math.max(0,left))+"s";if(left<=0){clearInterval(timer);done()}},100)}
 
+// Calm mode: no countdown, no frown or shake, gentler words, more time between questions. Same tasks and same scoring
+let easy=store("brCalm")===true;
+function setEasy(v){easy=v;store("brCalm",v);document.documentElement.toggleAttribute("data-calm",v);document.querySelector(".sub").textContent=`3 levels · ${v?"no timer":"3 min"} · then stop`;const b=$("calmBtn");if(b)b.setAttribute("aria-checked",v)}
+const down=()=>M.mood(easy?"idle":"sad"),pause=()=>easy?1000:450;
 function home(){stopAll();menu(false);step(0);lvl=1;M.mood("sleepy");M.grow(.3);pokes=0;say(any(["zzz… too tired…","zzz… too overwhelming…"]));later(()=>{if(!pokes)say("Psst… tap me!")},5000);view(`<div class="card"><div class="how">
 <div><i style="background:var(--lemon);color:#2b2350">1</i><strong>Remember</strong><small>Pictures and places</small></div>
 <div><i style="background:var(--pink)">2</i><strong>Focus</strong><small>Tap the ink colour</small></div>
 <div><i style="background:var(--blue)">3</i><strong>Switch</strong><small>Do quick maths</small></div>
 <div><i style="background:var(--mint)">4</i><strong>Recall</strong><small>Find places and pictures</small></div></div>
-<button class="robot" onclick="human(this)"><span class="box" id="box"></span>${look()==="talk"?"<span>Start session</span><small>About 3 minutes</small>":"<span>I'm not a brainrot bot</span><small>Brain-CAPTCHA<br>Tap to start</small>"}</button></div>`)}
+<button class="robot" onclick="human(this)"><span class="box" id="box"></span>${look()==="talk"?"<span>Start session</span><small>Tap to start</small>":"<span>I'm not a brainrot bot</span><small>Brain-CAPTCHA<br>Tap to start</small>"}</button>
+<button class="calm" id="calmBtn" role="switch" aria-checked="${easy}" onclick="setEasy(!easy)"><span>Calm mode</span><small>No timer, gentle feedback</small><i></i></button></div>`)}
 // Tapping the mascot wakes it up one expression at a time. In play it only changes its face, so hints stay readable
 const WAKE=[["wink","Hm? Five more minutes…"],["wow","Oh! Hello!"],["giggle","Hehe, that tickles!"],["dizzy","Whoa… spinning!"],["love","I'm awake! Let's play!"]];
 let pokes=0;
@@ -434,20 +450,20 @@ function human(b){b.disabled=true;$("box").className="box spin";later(()=>{$("bo
 function start(){const k=lvl<3?3:4,n=2+lvl;S={k,n,cells:pick([...Array(k*k).keys()],n),pics:pick(Object.keys(ICONS),n),focus:drawFocus(),fr:[],ms:0,mr:[]};
 step(1);M.mood("idle");M.grow(.3+.12*(lvl-1));say("Pictures AND places!");
 view(cap("Remember","the pictures and where they are",`<div class="tiles" ${cols(k)}>${Array.from({length:k*k},(_,i)=>{const j=S.cells.indexOf(i);return `<div class="tile">${j<0?"":icon(S.pics[j])}</div>`}).join("")}</div>`,
-`<div class="bar"><i style="width:100%"></i></div><span class="tag" id="secs"></span>`));countdown(5+n,nextFocus)}
+easy?'<button class="go" onclick="nextFocus()">I\'m ready</button>':'<div class="bar"><i style="width:100%"></i></div><span class="tag" id="secs"></span>'));if(!easy)countdown(5+n,nextFocus)}
 
 function nextFocus(){step(2);const i=S.fr.length;if(i>=FOCUS_Q)return nextMath();if(!i){M.mood("idle");say("Colour, not the word!")}
 const [word,ink]=S.focus[i];S.ans=ink[0];S.t=Date.now();
 view(cap(`Focus · ${i+1} / ${FOCUS_Q}`,"the INK colour of this word",`<div class="big ink" style="color:${ink[1]}">${word[0]}</div>
 <div class="tiles wide" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${COLORS.map(c=>`<button class="opt" onclick="focusAns(this,'${c[0]}')"><span class="dot" style="background:${c[1]}"></span>${c[0].toLowerCase()}</button>`).join("")}</div>`,pips(S.fr,FOCUS_Q)))}
-function focusAns(b,c){const ok=c===S.ans;S.ms+=Date.now()-S.t;S.fr.push(ok?1:0);react(b,ok);later(nextFocus,450)}
+function focusAns(b,c){const ok=c===S.ans;S.ms+=Date.now()-S.t;S.fr.push(ok?1:0);react(b,ok);later(nextFocus,pause())}
 
 function nextMath(){step(3);const i=S.mr.length;if(i>=MATH_Q)return recallWhere();if(!i){M.mood("idle");say("Switch! Quick maths!")}
 const a=2+(Math.random()*8|0),b=2+(Math.random()*8|0),r=a+b;S.ans=r;
 view(cap(`Switch · ${i+1} / ${MATH_Q}`,"the right answer",`<div class="big">${a} + ${b} = ?</div>
 <div class="tiles wide" ${cols(2)}>${shuffle([r,r+1,r-1,r+2]).map(o=>`<button class="opt" onclick="mathAns(this,${o})">${o}</button>`).join("")}</div>`,pips(S.mr,MATH_Q)))}
-function mathAns(b,o){const ok=o===S.ans;S.mr.push(ok?1:0);react(b,ok);later(nextMath,450)}
-function react(b,ok){app.querySelectorAll(".tiles button").forEach(x=>x.disabled=true);b.classList.add(ok?"right":"wrong");M.mood(ok?"happy":"sad");say(any(ok?YES:OOPS))}
+function mathAns(b,o){const ok=o===S.ans;S.mr.push(ok?1:0);react(b,ok);later(nextMath,pause())}
+function react(b,ok){app.querySelectorAll(".tiles button").forEach(x=>x.disabled=true);b.classList.add(ok?"right":"wrong");ok?M.mood("happy"):down();say(any(ok?YES:easy?SOFT:OOPS))}
 
 const verify=fn=>`<span class="tag"><span id="picked">0</span> / ${S.n}</span><button class="go" id="check" disabled onclick="${fn}()">Verify</button>`;
 function recallWhere(){step(4);M.mood("idle");say("Where were they?");
@@ -458,12 +474,12 @@ function toggle(b){if(!b.classList.contains("sel")&&app.querySelectorAll(".tiles
 b.classList.toggle("sel");const c=app.querySelectorAll(".tiles .sel").length;$("picked").textContent=c;$("check").disabled=c!==S.n}
 function mark(isSeen){let hit=0;app.querySelectorAll(".tiles button").forEach(b=>{const seen=isSeen(b.dataset.v),sel=b.classList.contains("sel");
 if(sel&&seen)hit++;b.disabled=true;const c=sel?(seen?"right":"wrong"):seen?"miss":"";if(c)b.classList.add(c)});$("check").disabled=true;
-const ok=hit===S.n;M.mood(ok?"happy":"sad");say(ok?any(YES):`${hit} of ${S.n} right`);return hit/S.n}
+const ok=hit===S.n;ok?M.mood("happy"):down();say(ok?any(YES):`${hit} of ${S.n} right`);return hit/S.n}
 function checkWhere(){S.where=mark(v=>S.cells.includes(+v));later(recallWhat,1200)}
 function checkWhat(){S.what=mark(v=>S.pics.includes(v));later(results,1200)}
 
 function results(){const where=Math.round(S.where*100),what=Math.round(S.what*100),foc=Math.round(S.fr.filter(Boolean).length/FOCUS_Q*100),good=(where+what)/2>=60,last=lvl>=LEVELS;
-M.mood(good?"party":"sad");say(good?any(YES):"Say it in your head!");
+good?M.mood("party"):down();say(good?any(YES):easy?"Good effort!":"Say it in your head!");
 view(`<div class="card"><h2>Level ${lvl} done!</h2><div class="stats"><div><strong>${where}%</strong><small>Where</small></div><div><strong>${what}%</strong><small>What</small></div><div><strong>${foc}%</strong><small>Focus</small></div></div>
 ${good?"":'<p class="mute">Tip: name each picture and its place in your head, like "star, top left".</p>'}
 <button class="go" onclick="${last?"thanks()":"lvl++;start()"}">${last?"Finish":`Level ${lvl+1} →`}</button></div>`)}
@@ -472,7 +488,7 @@ function thanks(){step(5);M.mood("party");M.grow(.55);later(()=>M.mood("idle"),1
 <p>3 levels is enough for today. Use this focus now.</p>
 <ul><li>Rest your eyes for 1 minute</li><li>Drink some water</li><li>Start one real task, phone away</li><li>Come back tomorrow</li></ul>
 <button onclick="home()">Back to start</button></div>`)}
-M.look(look());home();
+setEasy(easy);M.look(look());home();
 </script>
 </body>
 </html>
