@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* Layout: 3D jelly-brain mascot on top, chunky candy card below; one light candy look on purpose */
-:root{--bg:#d9ecff;--dot:#c3dfff;--card:#fff;--ink:#2b2350;--mute:#5d5585;--pink:#ff4f9e;--mint:#1fb87c;--lemon:#ffd84d;--bad:#f0525a;
+:root{--bg:#d9ecff;--dot:#c3dfff;--card:#fff;--ink:#2b2350;--mute:#5d5585;--pink:#d1266f;--mint:#12805a;--lemon:#ffd84d;--bad:#c9303c;
 --disp:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 var(--body);background:var(--bg) radial-gradient(var(--dot) 3px,transparent 3.5px) 0 0/28px 28px;
@@ -35,7 +35,7 @@ body.playing .bubble{top:0;left:calc(50% + 30px);max-width:calc(50% - 30px)}
 button{font:600 1.1rem var(--disp);color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;cursor:pointer;min-height:56px;
 display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-button:focus-visible{outline:4px solid var(--lemon);outline-offset:2px}
+button:focus-visible{outline:4px solid #2458c5;outline-offset:3px}
 button:disabled{cursor:default;opacity:.5}
 button.go{background:var(--pink);color:#fff}
 button.sel{background:var(--lemon)}
@@ -54,7 +54,7 @@ button.wrong{background:var(--bad);color:#fff;opacity:1}
 .words span:nth-child(even){transform:rotate(2deg)}.words span:nth-child(odd){transform:rotate(-2deg)}
 .big{font:700 3.4rem/1 var(--disp);text-align:center;padding:12px 0}
 .bar{height:14px;background:var(--bg);border-radius:9px;overflow:hidden;border:2.5px solid var(--ink)}
-.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--pink) 0 10px,#ff7fb9 10px 20px)}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--pink) 0 10px,#ec6fa3 10px 20px)}
 .pips{display:flex;gap:6px}.pips i{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ink)}
 .pips i.r{background:var(--mint)}.pips i.w{background:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
@@ -64,7 +64,7 @@ ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 #app{display:grid;gap:12px}
 .cap{background:var(--card);border:3px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 8px 0 var(--ink)}
 .cap header{background:var(--pink);color:#fff;padding:14px 18px;display:grid}
-.cap header small{font:600 .9rem var(--disp);opacity:.9}.cap header strong{font:700 1.45rem/1.15 var(--disp);text-wrap:balance}
+.cap header small{font:600 .9rem var(--disp)}.cap header strong{font:700 1.45rem/1.15 var(--disp);text-wrap:balance}
 .cap footer{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:3px solid var(--ink);flex-wrap:wrap}
 .cap footer .bar,.cap footer .pips{flex:1}.cap footer .go{margin-left:auto;min-height:48px;padding:6px 22px}
 .tiles{display:grid;gap:8px;padding:10px max(10px,calc((100% - 280px)/2));background:var(--bg)}
@@ -73,10 +73,13 @@ ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .tile.sel{transform:scale(.86);background:#fff3c4}
 .tile.sel::after,.tile.right::after{content:"✓";position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-radius:50%;background:#3a86ff;color:#fff;font:700 16px/24px var(--disp);text-align:center;border:2.5px solid var(--ink)}
 .tile.right::after{background:var(--mint)}
+.tile.wrong{background:#ffe1e3}.tile.wrong::after{content:"✕";background:var(--bad)}
 .tile.miss{border:3px dashed var(--mint);background:#e3fff2}
 .opt{min-height:60px;padding-inline:1.5em;box-shadow:0 4px 0 var(--ink)}
 .tiles.wide{padding:10px}
 .big{background:var(--card)}
+/* Dark outline keeps every ink colour readable on white, bright yellow included */
+.big.ink{-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;letter-spacing:.05em}
 .robot{width:100%;justify-content:flex-start;gap:14px;padding:14px 16px;text-align:left}
 .robot small{margin-left:auto;font:500 .75rem/1.2 var(--disp);color:var(--mute);text-align:right}
 .box{width:32px;height:32px;flex:none;border:3px solid var(--ink);border-radius:8px;background:var(--card);display:grid;place-items:center;color:#fff;font:700 20px var(--disp)}
@@ -182,7 +185,7 @@ cone:["#2ec4b6",'<polygon points="12,3 22,20 2,20"/>'],
 ghost:["#e4d7ff",'<path d="M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.3 2-2.4-2-2.4 2-2.3-2z"/><circle cx="9.5" cy="11" r="1.3" fill="#2b2350"/><circle cx="14.5" cy="11" r="1.3" fill="#2b2350"/>'],
 gem:["#00bbf9",'<polygon points="12,2 21,12 12,22 3,12"/>']};
 const icon=k=>`<svg viewBox="0 0 24 24" fill="${ICONS[k][0]}" stroke="#2b2350" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">${ICONS[k][1]}</svg>`;
-const COLORS=[["RED","#e63946"],["BLUE","#3a86ff"],["GREEN","#1f9d55"],["YELLOW","#e0a800"],["PURPLE","#9b5de5"],["ORANGE","#f77f00"]];
+const COLORS=[["RED","#e63946"],["BLUE","#3a86ff"],["GREEN","#1f9d55"],["YELLOW","#ffc61a"],["PURPLE","#9b5de5"],["ORANGE","#f77f00"]];
 const YES=["Yes!","Big brain!","No cap!","So smart!","Ate that!"],OOPS=["Oops!","Brain lag…","My bad!","Next one!"];
 const LEVELS=3,FOCUS_Q=6,MATH_Q=3;
 const $=s=>document.getElementById(s),app=$("app");
@@ -205,7 +208,7 @@ if(bar)bar.style.width=Math.max(0,left/sec*100)+"%";if(t)t.textContent=Math.ceil
 function home(){step(0);lvl=1;M.mood("sleepy");M.grow(.3);say("zzz… too much scrolling…");view(`<div class="card"><div class="how">
 <div><i style="background:var(--lemon);color:var(--ink)">1</i><strong>Remember</strong><small>Pictures and places</small></div>
 <div><i style="background:var(--pink)">2</i><strong>Focus</strong><small>Tap the ink colour</small></div>
-<div><i style="background:#5fa8ff">3</i><strong>Switch</strong><small>Do quick maths</small></div>
+<div><i style="background:#2a6fd6">3</i><strong>Switch</strong><small>Do quick maths</small></div>
 <div><i style="background:var(--mint)">4</i><strong>Recall</strong><small>Find places and pictures</small></div></div>
 <button class="robot" onclick="human(this)"><span class="box" id="box"></span><span>I'm not a brainrot bot</span><small>Brain-CAPTCHA<br>Tap to start</small></button></div>`)}
 function human(b){b.disabled=true;$("box").className="box spin";setTimeout(()=>{$("box").className="box ok";$("box").textContent="✓";M.mood("happy");say("Human confirmed!");setTimeout(start,700)},900)}
@@ -217,7 +220,7 @@ view(cap("Remember","the pictures and where they are",`<div class="tiles" ${cols
 
 function nextFocus(){step(2);const i=S.fr.length;if(i>=FOCUS_Q)return nextMath();if(!i){M.mood("idle");say("Colour, not the word!")}
 const [word,ink]=S.focus[i];S.ans=ink[0];S.t=Date.now();
-view(cap(`Focus · ${i+1} / ${FOCUS_Q}`,"the INK colour of this word",`<div class="big" style="color:${ink[1]}">${word[0]}</div>
+view(cap(`Focus · ${i+1} / ${FOCUS_Q}`,"the INK colour of this word",`<div class="big ink" style="color:${ink[1]}">${word[0]}</div>
 <div class="tiles wide" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${COLORS.map(c=>`<button class="opt" onclick="focusAns(this,'${c[0]}')"><span class="dot" style="background:${c[1]}"></span>${c[0].toLowerCase()}</button>`).join("")}</div>`,pips(S.fr,FOCUS_Q)))}
 function focusAns(b,c){const ok=c===S.ans;S.ms+=Date.now()-S.t;S.fr.push(ok?1:0);react(b,ok);setTimeout(nextFocus,450)}
 
